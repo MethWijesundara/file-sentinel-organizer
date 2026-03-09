@@ -1,12 +1,17 @@
 import os
+from dotenv import load_dotenv
 import time
 import shutil
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
+# Load variables from .env file
+load_dotenv()
+
 # --- CONFIGURATION ---
-folder_to_track = '/Users/methm/Downloads'
-destination_base = '/Users/methm/Documents/Organized'
+# Pulling from the .env file instead of hardcoding
+folder_to_track = os.getenv('TRACK_FOLDER')
+destination_base = os.getenv('DESTINATION_BASE')
 
 # Map extensions to folder names
 EXTENSION_MAP = {
